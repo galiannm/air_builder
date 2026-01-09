@@ -1,0 +1,12 @@
+# Window
+WINDOW_WIDTH = 800
+WINDOW_HEIGHT = 600
+FPS = 60
+
+# Grid
+GRID_COLS = 20
+GRID_ROWS = 15
+
+# Colors
+BG_COLOR = (30, 30, 30)
+GRID_COLOR = (60, 60, 60)
