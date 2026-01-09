@@ -13,10 +13,5 @@ class Webcam:
             return None
         return frame
 
-    # def show(self, frame):
-    #     cv2.imshow("Webcam Feed", frame)
-    #     cv2.waitKey(1)
-
     def release(self):
         self.cap.release()
-        # cv2.destroyAllWindows()

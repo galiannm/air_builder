@@ -12,7 +12,7 @@ class HandTracker:
         base_options = python.BaseOptions(model_asset_path='hand_landmarker.task')
         options = vision.HandLandmarkerOptions(
             base_options=base_options,
-            num_hands=1,
+            num_hands=2,
             running_mode=vision.RunningMode.VIDEO # Optimized for camera
         )
         self.detector = vision.HandLandmarker.create_from_options(options)
@@ -21,10 +21,10 @@ class HandTracker:
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame)
         
         result = self.detector.detect_for_video(mp_image, timestamp_ms)
-        
+
         if result.hand_landmarks:
-            return result.hand_landmarks[0]
-        return None
+            return result.hand_landmarks, result.handedness
+        return [], []
         
     def get_hand_pos(self, frame):
         """
@@ -32,18 +32,29 @@ class HandTracker:
         - (x, y) in normalized screen coords [0..1]
         - landmarks: list of hand landmarks
         """
-        pass
+        landmarks = self.process(frame, 0)
+        if landmarks:
+            index_tip = landmarks[self.mp_hands.HandLandmark.INDEX_FINGER_TIP]
+            return (index_tip.x, index_tip.y), landmarks
+        return None, None
 
-    def draw_landmarks(self, frame, landmarks):
-        if landmarks is None:
+    def draw_landmarks(self, frame, landmarks_list, handedness_list):
+        if not landmarks_list:
             return frame
 
-        for lm in landmarks:
-            h, w, _ = frame.shape
-            x = int(lm.x * w)
-            y = int(lm.y * h)
-            cv2.circle(frame, (x, y), 5, (0, 255, 0), -1)
-
+        height, width, _ = frame.shape
+        
+        # Correctly zip the landmarks with the handedness labels
+        for landmark_group, hand_info in zip(landmarks_list, handedness_list):
+            label = hand_info[0].category_name  # This will now work!
+            
+            if label == "Right":
+                color = (220, 180, 255)  # Pastel Pink
+            else:
+                color = (180, 255, 180)  # Pastel Green
+                
+            for lm in landmark_group:
+                cx, cy = int(lm.x * width), int(lm.y * height)
+                cv2.circle(frame, (cx, cy), 5, color, -1)
+                
         return frame
-
-

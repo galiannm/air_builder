@@ -30,8 +30,8 @@ def main():
 
         landmarks = None
         if frame is not None:
-            landmarks = hand_tracker.process(frame, timestamp_ms)
-            frame = hand_tracker.draw_landmarks(frame, landmarks)
+            landmarks, handedness = hand_tracker.process(frame, timestamp_ms)
+            frame = hand_tracker.draw_landmarks(frame, landmarks, handedness)
 
         renderer.clear()
         if frame is not None:
