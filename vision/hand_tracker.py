@@ -46,7 +46,7 @@ class HandTracker:
         
         # Correctly zip the landmarks with the handedness labels
         for landmark_group, hand_info in zip(landmarks_list, handedness_list):
-            label = hand_info[0].category_name  # This will now work!
+            label = hand_info[0].category_name  
             
             if label == "Right":
                 color = (220, 180, 255)  # Pastel Pink

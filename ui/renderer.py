@@ -62,5 +62,10 @@ class Renderer:
         )
         self.screen.blit(frame, (0, 0)) # draw at top-left corner
 
+    def draw_indicator(self, text):
+        font = pygame.font.SysFont(None, 36)
+        indicator = font.render(text, True, (255, 0, 0))
+        self.screen.blit(indicator, (10, 10))
+
     def present(self):
         pygame.display.flip()
