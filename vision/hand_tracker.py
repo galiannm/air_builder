@@ -26,13 +26,13 @@ class HandTracker:
             return result.hand_landmarks, result.handedness
         return [], []
         
-    def get_hand_pos(self, frame):
+    def get_hand_pos(self, frame, timestamp_ms):
         """
         Returns: 
         - (x, y) in normalized screen coords [0..1]
         - landmarks: list of hand landmarks
         """
-        landmarks = self.process(frame, 0)
+        landmarks = self.process(frame, timestamp_ms)
         if landmarks:
             index_tip = landmarks[self.mp_hands.HandLandmark.INDEX_FINGER_TIP]
             return (index_tip.x, index_tip.y), landmarks

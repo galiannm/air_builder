@@ -1,5 +1,6 @@
 import pygame
 import cv2
+import math
 
 from config import (
     WINDOW_WIDTH,
@@ -19,7 +20,8 @@ class Renderer:
             (WINDOW_WIDTH, WINDOW_HEIGHT)
         )
         pygame.display.set_caption("Air Whiteboard - MVP")
-
+        self.width = WINDOW_WIDTH
+        self.height = WINDOW_HEIGHT
         self.cell_width = WINDOW_WIDTH // GRID_COLS
         self.cell_height = WINDOW_HEIGHT // GRID_ROWS
 
@@ -66,6 +68,29 @@ class Renderer:
         font = pygame.font.SysFont(None, 36)
         indicator = font.render(text, True, (255, 0, 0))
         self.screen.blit(indicator, (10, 10))
+
+    def draw_cursor(self, pos):
+        if pos:
+            x, y = pos
+            pygame.draw.circle(self.screen, (255, 0, 0), (x, y), 5)
+
+    def draw_loading_circle(self, pos, progress):
+        """Draw a circular loading indicator. Progress is 0.0 to 1.0."""
+        if pos is None:
+            return
+        x, y = pos
+        radius = 20
+        thickness = 4
+
+        # Background circle
+        pygame.draw.circle(self.screen, (100, 100, 100), (x, y), radius, thickness)
+
+        # Progress arc
+        if progress > 0:
+            rect = pygame.Rect(x - radius, y - radius, radius * 2, radius * 2)
+            start_angle = math.pi / 2  # Start from top
+            end_angle = start_angle + (2 * math.pi * progress)
+            pygame.draw.arc(self.screen, (0, 255, 100), rect, start_angle, end_angle, thickness)
 
     def present(self):
         pygame.display.flip()
